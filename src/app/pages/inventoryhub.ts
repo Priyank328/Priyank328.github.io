@@ -11,6 +11,7 @@ import { ScreenTour } from '../screen-tour';
   template: `
     <article class="wrap">
       <header>
+        <p class="by"><a routerLink="/">Priyank Mistry</a></p>
         <h1>InventoryHub</h1>
         <p class="lead">Inventory and purchasing for a small business, where the stock count can be trusted.</p>
         @if (site.inventoryHubDemo || site.inventoryHubCode) {
@@ -68,7 +69,9 @@ import { ScreenTour } from '../screen-tour';
     </article>
   `,
   styles: `
+    :host { display: block; background: #fff; color: #000; padding-bottom: clamp(80px, 10vw, 152px); }
     header { padding-block: clamp(48px, 7vw, 104px) clamp(40px, 5vw, 72px); }
+    .by { margin: 0 0 clamp(28px, 4vw, 56px); font-size: 1.125rem; font-weight: 550; }
     .lead { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.35; letter-spacing: -.02em; color: var(--soft); max-width: 34em; margin-top: 28px; }
     .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: clamp(40px, 5vw, 72px) 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
     .facts dt { font-weight: 600; }

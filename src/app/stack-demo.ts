@@ -35,7 +35,7 @@ const STEP_MS = 650;
   `,
   styles: `
     :host { display: block; container-type: inline-size; }
-    .panel { display: grid; grid-template-columns: 1.2fr 1fr 1fr; background: #000; color: #fff; }
+    .panel { display: grid; grid-template-columns: 1.2fr 1fr 1fr; background: #000; color: #fff; outline: 1px solid var(--edge, #000); }
     .layer { min-width: 0; padding: clamp(20px, 2.4vw, 36px); display: flex; flex-direction: column; transition: background-color .2s, color .2s; border: 1px solid #000; }
     .layer + .layer { border-left-color: #3d3d3d; }
     .layer.on { background: #fff; color: #000; }
@@ -52,6 +52,10 @@ const STEP_MS = 650;
     @container (max-width: 960px) {
       .panel { grid-template-columns: 1fr 1fr; }
       .screen { grid-column: 1 / -1; }
+      .product { padding-top: 4px; }
+      .count { font-size: 5.5rem; }
+      .actions { margin-top: 18px; }
+      .status { min-height: 1.5em; }
       .layer.api, .layer.sql { border-top-color: #3d3d3d; }
       .layer.api { border-left-color: #000; }
       code { min-height: 4.7em; margin-top: 12px; }

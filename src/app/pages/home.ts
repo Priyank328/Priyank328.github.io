@@ -2,25 +2,39 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { describePage } from '../seo';
 import { site } from '../site';
-import { NameDots } from '../name-dots';
+import { Hero } from '../hero';
 import { SkillExplorer } from '../skill-explorer';
-import { StackDemo } from '../stack-demo';
+import { Work } from '../work';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NameDots, SkillExplorer, StackDemo],
+  imports: [RouterLink, Hero, SkillExplorer, Work],
   template: `
-    <section class="hero">
-      <div class="wrap">
-        <app-name-dots />
-        <div class="intro">
-          <h1>Full stack software engineer</h1>
-          <p>For 2+ years I've built HR software for organizations of 500 to 50,000 people, from the SQL Server queries to the .NET APIs and the Angular screens. I live in Guelph, Ontario.</p>
+    <app-hero />
+    <div class="dark">
+      <div class="panel-white band"><div class="wrap">
+      <section id="about" class="split">
+        <h2>About me</h2>
+        <div>
+          <p class="big">I build features end to end for enterprise HR software: tuning SQL Server queries, building .NET REST APIs, and creating the Angular screens people use.</p>
+          <p>I started at DUCEM Technologies as an intern while I was still in college, training in SQL Server, ASP.NET Core and Angular before working on a live project. In 2023 I was hired as a junior software engineer. I began on the HRMS web app by writing the SQL queries for planned features. Step by step, I learned to build the APIs, merge my work into the team's code, and connect it to the Angular screens.</p>
+          <p>In 2024 I moved to Canada for a Master of Engineering at the University of Guelph. After graduating in 2025, I rejoined DUCEM as a software engineer, and I work remotely from Guelph with the engineering team in India.</p>
+          <div class="looking">
+            <h3>What I'm looking for</h3>
+            <p>A full stack, .NET or Angular developer role. I live in Guelph, Ontario, and I'm open to relocating.</p>
+            <p class="links"><a class="button" routerLink="/" fragment="contact">Get in touch</a></p>
+          </div>
+          <dl class="facts">
+            <div><dt>Based in</dt><dd>Guelph, Ontario</dd></div>
+            <div><dt>Now</dt><dd>Software Engineer, DUCEM</dd></div>
+            <div><dt>Studied</dt><dd>MEng, University of Guelph</dd></div>
+            <div><dt>Open to</dt><dd>On-site, hybrid or remote</dd></div>
+          </dl>
         </div>
-      </div>
-    </section>
-    <div class="wrap">
+      </section>
+      </div></div>
 
+      <div class="band"><div class="wrap">
       <section class="split">
         <h2>What I do</h2>
         <div class="rows">
@@ -30,134 +44,127 @@ import { StackDemo } from '../stack-demo';
           <article><h3>Steady releases</h3><p>I review pull requests and coordinate releases through GitHub Actions with a team in India.</p></article>
         </div>
       </section>
+      </div></div>
 
-      <section id="work" class="split">
+      <div class="panel-white band"><div class="wrap">
+      <section id="work">
         <h2>Work</h2>
-        <div class="projects">
-          <article>
-            <a routerLink="/inventoryhub" class="shot" aria-label="InventoryHub case study"><img class="quiet" src="images/dashboard.jpg" width="1008" height="768" loading="lazy" alt="InventoryHub dashboard with stock counts and a 30-day chart" /></a>
-            <h3>InventoryHub</h3>
-            <p>Inventory and purchasing for a small business. Stock can't go below zero, every change is logged, and a delivery updates all its products together.</p>
-            <p class="soft">ASP.NET Core 8, Entity Framework Core, SQL Server, Angular 22</p>
-            <p class="links">
-              <a routerLink="/inventoryhub">Read the case study</a>
-              @if (site.inventoryHubDemo; as url) { <a [href]="url">Live demo</a> }
-              @if (site.inventoryHubCode; as url) { <a [href]="url">Code</a> }
-            </p>
-            <h4>Try one sale</h4>
-            <app-stack-demo />
-          </article>
-          <div class="pair">
-            <article>
-              <a [href]="site.nimbusDemo" class="shot" aria-label="Nimbus live demo"><img class="quiet" src="images/nimbus.jpg" width="1264" height="800" loading="lazy" alt="Nimbus showing 4 degrees and clear sky in Toronto, with advice on what to wear" /></a>
-              <h3>Nimbus</h3>
-              <p>A weather app that changes with the sky and tells you what to wear.</p>
-              <p class="soft">HTML, CSS, JavaScript, Open-Meteo API</p>
-              <p class="links"><a [href]="site.nimbusDemo">Live demo</a><a [href]="site.nimbusCode">Code</a></p>
-            </article>
-            <article>
-              <div class="dots" role="img" aria-label="100 dots: 35 correct in the first version, 83 after the changes">
-                @for (d of dots; track d) { <i [class.first]="d < 35" [class.gained]="d >= 35 && d < 83"></i> }
-              </div>
-              <h3>Skin disease classifier</h3>
-              <p>A neural network that went from 35 correct images in every 100 (black) to 83 (with grey). An academic project, not a medical tool.</p>
-              <p class="soft">Python, TensorFlow, Keras, Flask</p>
-            </article>
-          </div>
-        </div>
+        <p class="soft hint">Three projects. Each one has something to try.</p>
+        <app-work />
       </section>
+      </div></div>
 
+      <div class="band"><div class="wrap">
       <section id="experience" class="split">
         <h2>Experience</h2>
-        <div class="jobs">
-          <details open>
-            <summary><span><strong>Software Engineer</strong><span class="soft">DUCEM Technologies, remote from Canada</span></span><span class="soft when">Sep 2025 to present</span></summary>
+        <ol class="timeline">
+          <li class="step">
+            <p class="when">Sep 2025 to present</p>
+            <div class="what">
+            <h3>Software Engineer</h3>
+            <p class="soft">DUCEM Technologies, remote from Canada</p>
             <ul>
               <li>Build HR modules end to end: SQL Server queries, REST APIs and the Angular screens that use them.</li>
               <li>Built the leave request workflow and employee profile management.</li>
               <li>Review pull requests and coordinate releases with a team in India.</li>
             </ul>
-          </details>
-          <details>
-            <summary><span><strong>Junior Software Engineer</strong><span class="soft">DUCEM Technologies</span></span><span class="soft when">May 2023 to Jul 2024</span></summary>
+            </div>
+          </li>
+          <li class="step">
+            <p class="when">2024 to 2025</p>
+            <div class="what">
+            <h3>Master of Engineering</h3>
+            <p class="soft">University of Guelph, Canada</p>
+            </div>
+          </li>
+          <li class="step">
+            <p class="when">2023 to Jul 2024</p>
+            <div class="what">
+            <h3>Junior Software Engineer</h3>
+            <p class="soft">DUCEM Technologies</p>
             <ul>
               <li>Delivered 10+ features from requirements to release in .NET, Angular and SQL Server.</li>
               <li>Built reusable Angular components, and mobile features in Flutter.</li>
               <li>Helped move the product from desktop to web and mobile.</li>
             </ul>
-          </details>
-          <details>
-            <summary><span><strong>Software Development Intern</strong><span class="soft">DUCEM Technologies, two college internships</span></span><span class="soft when">Summer 2022, and Feb to Apr 2023</span></summary>
+            </div>
+          </li>
+          <li class="step">
+            <p class="when">2023</p>
+            <div class="what">
+            <h3>Bachelor of Engineering, Information Technology</h3>
+            <p class="soft">Gujarat Technological University, India</p>
+            </div>
+          </li>
+          <li class="step">
+            <p class="when">From 2022</p>
+            <div class="what">
+            <h3>Software Development Intern</h3>
+            <p class="soft">DUCEM Technologies, during college</p>
             <ul>
               <li>Built and tested API methods for a missed punch request feature.</li>
               <li>Trained in SQL Server, ASP.NET Core and Angular, then worked on a live project.</li>
             </ul>
-          </details>
-          <details>
-            <summary><span><strong>Education</strong><span class="soft">Two engineering degrees</span></span><span class="soft when">2023 and 2025</span></summary>
-            <ul>
-              <li>Master of Engineering, University of Guelph, 2025</li>
-              <li>Bachelor of Engineering in Information Technology, Gujarat Technological University, 2023</li>
-            </ul>
-          </details>
-        </div>
+            </div>
+          </li>
+        </ol>
       </section>
+      </div></div>
 
+      <div class="panel-white band"><div class="wrap">
       <section class="split">
         <h2>Skills</h2>
         <app-skill-explorer />
       </section>
+      </div></div>
     </div>
   `,
   styles: `
-    .hero { background: #000; color: #fff; padding-block: 12px clamp(56px, 7vw, 104px); }
-    .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 20px clamp(32px, 5vw, 80px); margin-top: clamp(48px, 6vw, 88px); }
-    .intro h1 { font-size: clamp(2.25rem, 3.8vw, 3.5rem); letter-spacing: -.045em; line-height: 1; }
-    .intro p { margin: 0; font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.35; letter-spacing: -.02em; max-width: 34em; }
-    .split { margin-top: clamp(88px, 11vw, 168px); }
+    #about p { margin-top: 20px; font-size: 1.1875rem; }
+    #about .big { margin-top: 0; font-size: clamp(1.5rem, 2.5vw, 2.125rem); font-weight: 500; line-height: 1.25; letter-spacing: -.03em; max-width: 26em; }
+    .looking { margin-top: 36px; padding: clamp(22px, 2.4vw, 32px); border: 1px solid #000; border-radius: 16px; }
+    #about .looking p { margin-top: 8px; }
+    #about .looking .links { margin-top: 18px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+    .facts dt { font-weight: 600; }
+    .facts dd { margin: 4px 0 0; color: var(--soft); }
     .rows article { padding-block: 24px; border-top: 1px solid var(--line); }
     .rows article:first-child { padding-top: 0; border-top: 0; }
     .rows p { margin-top: 6px; }
-    .jobs details { border-top: 1px solid var(--line); }
-    .jobs details:last-child { border-bottom: 1px solid var(--line); }
-    summary { display: grid; grid-template-columns: 1fr auto 20px; align-items: start; gap: 4px 24px; padding-block: 22px; cursor: pointer; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary strong { display: block; font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
-    summary:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    summary::after { content: ''; width: 11px; height: 11px; margin: 5px 4px 0; border: solid #000; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s; }
-    details[open] summary::after { rotate: 225deg; margin-top: 11px; }
-    summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-    .jobs ul { margin: 0; padding: 0 44px 28px 20px; }
-    .jobs li + li { margin-top: 8px; }
-    h4 { margin: 40px 0 16px; font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; }
-    .projects { display: grid; gap: 72px; }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; }
-    .pair article { min-width: 0; }
-    .shot, .dots { display: block; margin-bottom: 20px; }
-    .shot { overflow: hidden; border: 1px solid var(--line); }
-    .shot img { display: block; width: 100%; height: auto; }
-    .pair .shot, .dots { aspect-ratio: 4 / 3; }
-    .pair .shot img { height: 100%; object-fit: cover; object-position: left top; }
-    .dots { display: grid; grid-template-columns: repeat(10, 1fr); align-content: space-between; gap: 3%; padding: 8% 20.5%; border: 1px solid var(--line); }
-    .dots i { aspect-ratio: 1; border-radius: 50%; border: 1px solid #b5b5b5; }
-    .dots .first { background: #000; border-color: #000; }
-    .dots .gained { background: #9b9b9b; border-color: #9b9b9b; }
+    .timeline { --gap: clamp(20px, 2.4vw, 32px); position: relative; list-style: none; margin: 0; padding: 0; }
+    .timeline::before, .timeline::after { content: ''; position: absolute; top: 12px; bottom: 0; left: 186px; width: 2px; background: var(--line); }
+    .timeline::after { background: #fff; transform-origin: top; }
+    .step { position: relative; display: grid; grid-template-columns: 170px 1fr; column-gap: calc(var(--gap) + 34px); padding-bottom: clamp(48px, 5vw, 72px); }
+    .step:last-child { padding-bottom: 8px; }
+    .step::before { content: ''; position: absolute; z-index: 1; top: 6px; left: 180px; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: #fff; }
+    .step .when { margin: 0; font-weight: 550; line-height: 1.6; text-align: right; }
+    .step h3 { font-size: 1.375rem; }
+    .step .soft { margin-top: 4px; }
+    .step ul { margin: 14px 0 0; padding-left: 20px; list-style: disc; }
+    .step li + li { margin-top: 8px; }
     @media (max-width: 860px) {
-      .intro { grid-template-columns: minmax(0, 1fr); }
-      .projects { gap: 56px; }
+      .timeline::before, .timeline::after { left: 6px; }
+      .step { grid-template-columns: 1fr; padding-left: 36px; }
+      .step::before { left: 0; }
+      .step .when { text-align: left; color: var(--soft); }
     }
-    @media (max-width: 560px) {
-      .pair { grid-template-columns: minmax(0, 1fr); }
-      .pair { gap: 56px; }
-      summary { grid-template-columns: 1fr 20px; }
-      .when { grid-row: 2; }
-      summary::after { grid-area: 1 / 2; }
+    /* The line fills, and each step appears, as they pass a point 70% down the screen.
+       Browsers without scroll animations, and people who prefer less motion, see the finished timeline. */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .timeline::after { animation: fill linear both; animation-timeline: view(70% 30%); }
+        .step::before { animation: reach linear both; animation-timeline: view(68% 30%); }
+        .step > * { animation: appear linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      }
+      @keyframes fill { from { transform: scaleY(0); } }
+      @keyframes reach { from { background: var(--night); border-color: #5b5f67; } }
+      @keyframes appear { from { opacity: 0; transform: translateY(48px); } }
     }
+    .hint { margin: 14px 0 clamp(32px, 4vw, 56px); font-size: 1.1875rem; }
   `,
 })
 export class Home {
   protected readonly site = site;
-  protected readonly dots = Array.from({ length: 100 }, (_, i) => i);
 
   constructor() {
     describePage(

@@ -1,4 +1,6 @@
 :root {
+  --night: #0c0d10;
+  --display: 'Archivo Variable', 'Host Grotesk Variable', sans-serif;
   --ink: #000;
   --soft: #595959;
   --line: #dcdcdc;
@@ -14,8 +16,9 @@ body {
 .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 3vw, 40px); }
 
 h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(3rem, 9.2vw, 8.5rem); letter-spacing: -.055em; line-height: .94; }
-h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); letter-spacing: -.035em; }
+h1, h2 { font-family: var(--display); font-weight: 700; font-stretch: 125%; }
+h1 { font-size: clamp(2.25rem, 7.6vw, 7rem); letter-spacing: -.045em; line-height: .96; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -.03em; }
 h3 { font-size: 1.375rem; letter-spacing: -.02em; line-height: 1.25; }
 p { margin: 12px 0 0; max-width: 62ch; }
 
@@ -25,16 +28,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .soft { color: var(--soft); }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 20px; }
 .button {
-  display: inline-block; background: #000; color: #fff; border: 1px solid #000; border-radius: 0;
+  display: inline-block; background: var(--button, #000); color: var(--on-button, #fff); border: 1px solid var(--button, #000); border-radius: 0;
   font: inherit; font-weight: 550; text-decoration: none; padding: 12px 22px; cursor: pointer;
   transition: background-color .15s, color .15s;
-  &:hover { background: #fff; color: #000; }
+  &:hover { background: transparent; color: var(--button, #000); }
 }
 
 /* Heading stays in view on the left while its content scrolls on the right. */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); }
-section[id] { scroll-margin-top: 108px; }
-.split > :first-child { align-self: start; position: sticky; top: 108px; }
+section[id] { scroll-margin-top: 48px; }
+.split > :first-child { align-self: start; position: sticky; top: 48px; }
 
 /* Screenshots stay quiet until you point at them. Touch screens always get colour. */
 @media (hover: hover) {
@@ -49,3 +52,12 @@ section[id] { scroll-margin-top: 108px; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Page bands: every section alternates between the near-black page and a white rounded panel. */
+.dark { --soft: #a9adb5; --line: #2b2e34; --button: #fff; --on-button: #000; background: var(--night); color: #fff; }
+.panel-white {
+  --soft: #595959; --line: #dcdcdc; --button: #000; --on-button: #fff; background: #fff; color: #000;
+  border-radius: clamp(20px, 2.4vw, 36px); margin-inline: clamp(8px, 1.4vw, 24px);
+}
+.band { padding-block: clamp(80px, 9vw, 136px); }
+.band:not(.panel-white) { padding-inline: clamp(8px, 1.4vw, 24px); } /* lines up with the text inside the white panels */

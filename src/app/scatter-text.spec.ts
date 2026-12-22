@@ -1,4 +1,4 @@
-import { moveDot } from './name-dots';
+import { moveDot } from './scatter-text';
 
 describe('moveDot', () => {
   const dotAt = (x: number, y: number) => ({ x, y, speedX: 0, speedY: 0, homeX: 100, homeY: 100 });
