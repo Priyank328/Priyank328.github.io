@@ -1,6 +1,7 @@
+import { Location, ViewportScroller } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { site } from './site';
 
@@ -9,12 +10,12 @@ import { site } from './site';
   imports: [RouterOutlet, RouterLink],
   template: `
     <header><div class="wrap site-head">
-      <!-- The home page already opens with the name, so this link only shows on other pages. -->
-      @if (!onHome()) { <a routerLink="/" class="name">Priyank Mistry</a> }
+      <!-- The home page already opens with the name, so there the link just says Home. -->
+      <a routerLink="/" class="name">{{ onHome() ? 'Home' : 'Priyank Mistry' }}</a>
       <nav aria-label="Main">
-        <a routerLink="/" fragment="work" class="wide">Work</a>
-        <a routerLink="/" fragment="experience" class="wide">Experience</a>
-        <a routerLink="/" fragment="contact" class="button">Let's talk</a>
+        <a routerLink="/" fragment="work" [replaceUrl]="onHome()" class="wide">Work</a>
+        <a routerLink="/" fragment="experience" [replaceUrl]="onHome()" class="wide">Experience</a>
+        <a routerLink="/" fragment="contact" [replaceUrl]="onHome()" class="button">Let's talk</a>
       </nav>
     </div></header>
     <main><router-outlet /></main>
@@ -30,10 +31,11 @@ import { site } from './site';
     </footer>
   `,
   styles: `
-    header { background: #000; color: #fff; }
+    :host { display: block; }
+    header { background: #000; color: #fff; position: sticky; top: 0; z-index: 10; }
     header .button { background: #fff; color: #000; border-color: #fff; }
     header .button:hover { background: #000; color: #fff; }
-    .site-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 24px; }
+    .site-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }
     .name { font-size: 1.375rem; font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
     nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
     nav a { text-decoration: none; }
@@ -55,4 +57,15 @@ export class App {
     ),
     { initialValue: true },
   );
+
+  constructor() {
+    // Leave room for the header, which stays at the top, when jumping to a section.
+    inject(ViewportScroller).setOffset([0, 108]);
+
+    // After jumping to a section, drop the "#work" part so the address stays clean.
+    const location = inject(Location);
+    inject(Router)
+      .events.pipe(filter((event) => event instanceof Scroll && !!event.anchor), takeUntilDestroyed())
+      .subscribe(() => location.replaceState(location.path(), '', location.getState()));
+  }
 }

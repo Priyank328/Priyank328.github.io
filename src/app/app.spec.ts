@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
 import { routes } from './app.routes';
@@ -28,4 +28,16 @@ describe('Portfolio', () => {
       for (const a of harness.routeNativeElement!.querySelectorAll('a')) expect(a.getAttribute('href')).toBeTruthy();
     });
   }
+
+  it('always has a link back to the home page', async () => {
+    const fixture = TestBed.createComponent(App);
+    const homeLink = () => fixture.nativeElement.querySelector('a.name') as HTMLAnchorElement;
+    await fixture.whenStable();
+    expect(homeLink().textContent).toBe('Home');
+
+    await TestBed.inject(Router).navigateByUrl('/inventoryhub');
+    await fixture.whenStable();
+    expect(homeLink().textContent).toBe('Priyank Mistry');
+    expect(homeLink().getAttribute('href')).toBe('/');
+  });
 });
