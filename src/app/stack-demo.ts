@@ -34,7 +34,7 @@ const STEP_MS = 650;
     <p class="status" role="status">{{ status() }}</p>
   `,
   styles: `
-    :host { display: block; }
+    :host { display: block; container-type: inline-size; }
     .panel { display: grid; grid-template-columns: 1.2fr 1fr 1fr; background: #000; color: #fff; }
     .layer { min-width: 0; padding: clamp(20px, 2.4vw, 36px); display: flex; flex-direction: column; transition: background-color .2s, color .2s; border: 1px solid #000; }
     .layer + .layer { border-left-color: #3d3d3d; }
@@ -49,10 +49,16 @@ const STEP_MS = 650;
     .restock { background: none; border: 0; padding: 12px 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
     code { display: block; min-height: 9.3em; margin-top: 24px; font: 450 .9375rem/1.55 ui-monospace, 'Cascadia Code', Menlo, monospace; letter-spacing: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
     .status { min-height: 3em; }
-    @media (max-width: 860px) {
-      .panel { grid-template-columns: minmax(0, 1fr); }
-      .layer + .layer { border-left-color: #000; border-top-color: #3d3d3d; }
+    @container (max-width: 960px) {
+      .panel { grid-template-columns: 1fr 1fr; }
+      .screen { grid-column: 1 / -1; }
+      .layer.api, .layer.sql { border-top-color: #3d3d3d; }
+      .layer.api { border-left-color: #000; }
       code { min-height: 4.7em; margin-top: 12px; }
+    }
+    @container (max-width: 520px) {
+      .panel { grid-template-columns: minmax(0, 1fr); }
+      .layer.sql { border-left-color: #000; }
     }
   `,
 })

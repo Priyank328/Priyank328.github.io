@@ -3,10 +3,12 @@ import { RouterLink } from '@angular/router';
 import { describePage } from '../seo';
 import { site } from '../site';
 import { NameDots } from '../name-dots';
+import { SkillExplorer } from '../skill-explorer';
+import { StackDemo } from '../stack-demo';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NameDots],
+  imports: [RouterLink, NameDots, SkillExplorer, StackDemo],
   template: `
     <section class="hero">
       <div class="wrap">
@@ -42,6 +44,8 @@ import { NameDots } from '../name-dots';
               @if (site.inventoryHubDemo; as url) { <a [href]="url">Live demo</a> }
               @if (site.inventoryHubCode; as url) { <a [href]="url">Code</a> }
             </p>
+            <h4>Try one sale</h4>
+            <app-stack-demo />
           </article>
           <div class="pair">
             <article>
@@ -65,24 +69,43 @@ import { NameDots } from '../name-dots';
 
       <section id="experience" class="split">
         <h2>Experience</h2>
-        <div class="rows">
-          <article class="job"><div><h3>Software Engineer</h3><p class="soft">DUCEM Technologies, remote from Canada</p></div><p class="soft">Sep 2025 to present</p></article>
-          <article class="job"><div><h3>Junior Software Engineer</h3><p class="soft">DUCEM Technologies</p></div><p class="soft">May 2023 to Jul 2024</p></article>
-          <article class="job"><div><h3>Software Development Intern</h3><p class="soft">DUCEM Technologies, two college internships</p></div><p class="soft">Summer 2022, and Feb to Apr 2023</p></article>
-          <article class="job"><div><h3>Master of Engineering</h3><p class="soft">University of Guelph</p></div><p class="soft">2025</p></article>
-          <article class="job"><div><h3>Bachelor of Engineering, Information Technology</h3><p class="soft">Gujarat Technological University</p></div><p class="soft">2023</p></article>
+        <div class="jobs">
+          <details open>
+            <summary><span><strong>Software Engineer</strong><span class="soft">DUCEM Technologies, remote from Canada</span></span><span class="soft when">Sep 2025 to present</span></summary>
+            <ul>
+              <li>Build HR modules end to end: SQL Server queries, REST APIs and the Angular screens that use them.</li>
+              <li>Built the leave request workflow and employee profile management.</li>
+              <li>Review pull requests and coordinate releases with a team in India.</li>
+            </ul>
+          </details>
+          <details>
+            <summary><span><strong>Junior Software Engineer</strong><span class="soft">DUCEM Technologies</span></span><span class="soft when">May 2023 to Jul 2024</span></summary>
+            <ul>
+              <li>Delivered 10+ features from requirements to release in .NET, Angular and SQL Server.</li>
+              <li>Built reusable Angular components, and mobile features in Flutter.</li>
+              <li>Helped move the product from desktop to web and mobile.</li>
+            </ul>
+          </details>
+          <details>
+            <summary><span><strong>Software Development Intern</strong><span class="soft">DUCEM Technologies, two college internships</span></span><span class="soft when">Summer 2022, and Feb to Apr 2023</span></summary>
+            <ul>
+              <li>Built and tested API methods for a missed punch request feature.</li>
+              <li>Trained in SQL Server, ASP.NET Core and Angular, then worked on a live project.</li>
+            </ul>
+          </details>
+          <details>
+            <summary><span><strong>Education</strong><span class="soft">Two engineering degrees</span></span><span class="soft when">2023 and 2025</span></summary>
+            <ul>
+              <li>Master of Engineering, University of Guelph, 2025</li>
+              <li>Bachelor of Engineering in Information Technology, Gujarat Technological University, 2023</li>
+            </ul>
+          </details>
         </div>
       </section>
 
       <section class="split">
-        <h2>Tools</h2>
-        <div class="rows">
-          <article class="job"><h3>Back end</h3><p>C#, .NET, ASP.NET, REST APIs</p></article>
-          <article class="job"><h3>Front end</h3><p>Angular, TypeScript, RxJS, NgRx</p></article>
-          <article class="job"><h3>Data</h3><p>SQL Server, MySQL, stored procedures</p></article>
-          <article class="job"><h3>Delivery</h3><p>Git, GitHub Actions, code review</p></article>
-          <article class="job"><h3>Also used</h3><p>Flutter at work, React and Python in college</p></article>
-        </div>
+        <h2>Skills</h2>
+        <app-skill-explorer />
       </section>
     </div>
   `,
@@ -95,8 +118,18 @@ import { NameDots } from '../name-dots';
     .rows article { padding-block: 24px; border-top: 1px solid var(--line); }
     .rows article:first-child { padding-top: 0; border-top: 0; }
     .rows p { margin-top: 6px; }
-    .job { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
-    .job > p { margin: 0; text-align: right; justify-self: end; }
+    .jobs details { border-top: 1px solid var(--line); }
+    .jobs details:last-child { border-bottom: 1px solid var(--line); }
+    summary { display: grid; grid-template-columns: 1fr auto 20px; align-items: start; gap: 4px 24px; padding-block: 22px; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary strong { display: block; font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+    summary:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    summary::after { content: ''; width: 11px; height: 11px; margin: 5px 4px 0; border: solid #000; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s; }
+    details[open] summary::after { rotate: 225deg; margin-top: 11px; }
+    summary:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+    .jobs ul { margin: 0; padding: 0 44px 28px 20px; }
+    .jobs li + li { margin-top: 8px; }
+    h4 { margin: 40px 0 16px; font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; }
     .projects { display: grid; gap: 72px; }
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; }
     .pair article { min-width: 0; }
@@ -114,9 +147,11 @@ import { NameDots } from '../name-dots';
       .projects { gap: 56px; }
     }
     @media (max-width: 560px) {
-      .pair, .job { grid-template-columns: minmax(0, 1fr); }
+      .pair { grid-template-columns: minmax(0, 1fr); }
       .pair { gap: 56px; }
-      .job > p { text-align: left; justify-self: start; }
+      summary { grid-template-columns: 1fr 20px; }
+      .when { grid-row: 2; }
+      summary::after { grid-area: 1 / 2; }
     }
   `,
 })
