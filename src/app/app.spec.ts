@@ -33,11 +33,12 @@ describe('Portfolio', () => {
     const fixture = TestBed.createComponent(App);
     const homeLink = () => fixture.nativeElement.querySelector('a.name') as HTMLAnchorElement;
     await fixture.whenStable();
-    expect(homeLink().textContent).toBe('Home');
+    expect(homeLink().getAttribute('aria-label')).toBe('Home');
+    expect(homeLink().textContent!.trim()).toBe('');
 
     await TestBed.inject(Router).navigateByUrl('/inventoryhub');
     await fixture.whenStable();
-    expect(homeLink().textContent).toBe('Priyank Mistry');
+    expect(homeLink().textContent!.trim()).toBe('Priyank Mistry');
     expect(homeLink().getAttribute('href')).toBe('/');
   });
 });

@@ -10,8 +10,13 @@ import { site } from './site';
   imports: [RouterOutlet, RouterLink],
   template: `
     <header><div class="wrap site-head">
-      <!-- The home page already opens with the name, so there the link just says Home. -->
-      <a routerLink="/" class="name">{{ onHome() ? 'Home' : 'Priyank Mistry' }}</a>
+      <a routerLink="/" class="name" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11 12 3.5 21 11v9.5h-6V14H9v6.5H3z" />
+        </svg>
+        <!-- The home page already opens with the name, so it only shows here on other pages. -->
+        @if (!onHome()) { <span>Priyank Mistry</span> }
+      </a>
       <nav aria-label="Main">
         <a routerLink="/" fragment="work" [replaceUrl]="onHome()" class="wide">Work</a>
         <a routerLink="/" fragment="experience" [replaceUrl]="onHome()" class="wide">Experience</a>
@@ -36,10 +41,12 @@ import { site } from './site';
     header .button { background: #fff; color: #000; border-color: #fff; }
     header .button:hover { background: #000; color: #fff; }
     .site-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 12px; }
-    .name { font-size: 1.375rem; font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
+    .name { display: flex; align-items: center; gap: 12px; min-width: 44px; min-height: 44px; font-size: 1.375rem; font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
     nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
     nav a { text-decoration: none; }
     nav .wide { padding-block: 10px; }
+    .name svg { transition: fill .15s; }
+    .name:hover svg { fill: currentColor; }
     nav .wide:hover { text-decoration: underline; }
     footer { background: #000; color: #fff; padding-block: clamp(72px, 9vw, 128px) 48px; margin-top: clamp(96px, 12vw, 176px); }
     .mail { display: inline-block; margin-top: 32px; font-size: clamp(1.45rem, 6.4vw, 5.75rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.1; text-decoration-thickness: 1px; text-underline-offset: .14em; }
