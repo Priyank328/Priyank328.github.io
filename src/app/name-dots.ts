@@ -59,6 +59,7 @@ export class NameDots {
   constructor() {
     const destroy = inject(DestroyRef);
     afterNextRender(async () => {
+      if (!document.fonts) return; // the test environment can't load fonts or draw on a canvas
       await document.fonts.load('600 100px "Host Grotesk Variable"');
       const resize = new ResizeObserver(() => this.setUp());
       resize.observe(this.canvasRef().nativeElement);
