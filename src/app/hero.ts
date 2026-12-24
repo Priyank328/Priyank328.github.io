@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ScatterText } from './scatter-text';
 
-/** The opening: the first name behind the photo, the last name across it, and the face between them. */
+/** The opening: the first name behind the cartoon portrait, the last name across it, and the face between them. */
 @Component({
   selector: 'app-hero',
   imports: [RouterLink, ScatterText],
@@ -11,7 +11,7 @@ import { ScatterText } from './scatter-text';
     <div class="stage">
       <div class="figure">
         <h1><app-scatter-text class="first" text="Priyank" /> <app-scatter-text class="last" text="Mistry" /></h1>
-        <img src="images/priyank.webp" width="1110" height="1620" fetchpriority="high" alt="Priyank Mistry in a dark suit, smiling with arms crossed" />
+        <img src="images/avatar.webp" width="1000" height="1492" fetchpriority="high" alt="Cartoon version of Priyank Mistry in a dark suit, smiling with arms crossed" />
       </div>
       <div class="wrap text">
         <div>
@@ -28,13 +28,13 @@ import { ScatterText } from './scatter-text';
   styles: `
     :host { display: block; background: var(--night); color: #fff; overflow: hidden; container-type: inline-size; }
     .stage { position: relative; isolation: isolate; height: clamp(640px, 100svh, 980px); background: radial-gradient(ellipse 34% 56% at 50% 60%, #33363d, var(--night)); }
-    .figure { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 82%; aspect-ratio: 1110 / 1620; }
+    .figure { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 80%; aspect-ratio: 1000 / 1492; }
 
-    /* Both lines are placed against the photo, so the face stays between them at every size. */
+    /* Both lines are placed against the portrait, so the face stays between them at every size. */
     h1 { font-size: min(16.2cqw, 31svh, 280px); line-height: .72; letter-spacing: -.02em; text-transform: uppercase; }
     h1 app-scatter-text { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; }
-    .first { bottom: 88%; }
-    .last { top: 34%; z-index: 2; text-shadow: 0 0 .03em rgb(0 0 0 / .55), 0 .02em .16em rgb(0 0 0 / .6); } /* the shadow keeps the letters clear of the white shirt */
+    .first { bottom: 83.8%; }
+    .last { top: 38%; z-index: 2; text-shadow: 0 0 .03em rgb(0 0 0 / .55), 0 .02em .16em rgb(0 0 0 / .6); } /* the shadow keeps the letters clear of the white shirt */
     img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; mask-image: linear-gradient(#000 70%, transparent 98%); }
 
     .text { position: absolute; left: 0; right: 0; bottom: clamp(28px, 5svh, 56px); z-index: 3; display: grid; grid-template-columns: 1fr clamp(260px, 28cqw, 420px) 1fr; align-items: end; }
